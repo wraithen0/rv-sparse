@@ -357,9 +357,9 @@ rvsp_status_t rvsp_accumulate_row_f64_rvv_indexed_fast(double a_val,
     return RVSP_SUCCESS;
   }
 
-  if (a_val == 0.0) {
-    return RVSP_SUCCESS;
-  }
+  /* Do not skip a_val == 0.0: 0.0 * Inf / NaN must become NaN, matching
+   * the scalar kernel. With finite b_values this adds 0.0 and the
+   * emit pass drops the resulting zeros. */
 
   if (b_nnz < RVSP_RVV_F64_MIN_B_NNZ) {
     rvsp_accumulate_row_f64_scalar_unroll8(a_val, b_nnz, b_col_idx, b_values,

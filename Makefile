@@ -136,8 +136,9 @@ TOOLS_OBJS := $(patsubst $(TOOLS_SRC_DIR)/%.c,$(OBJ_DIR)/tools/%.o,$(TOOLS_SRCS)
 # Test Files
 # ------------------------------------------------------------------------------
 
-TEST_SRCS := $(wildcard $(TEST_DIR)/*.c)
+TEST_SRCS := $(wildcard $(TEST_DIR)/*.c) $(wildcard $(TEST_DIR)/legacy/*.c)
 TEST_BINS := $(patsubst $(TEST_DIR)/%.c,$(BIN_DIR)/test/%,$(TEST_SRCS))
+TEST_BINS := $(patsubst $(TEST_DIR)/legacy/%.c,$(BIN_DIR)/test/%,$(TEST_BINS))
 
 # ------------------------------------------------------------------------------
 # Example Files
@@ -161,7 +162,7 @@ all: dirs $(STATIC_LIB) $(TOOLS_OBJS) $(TEST_BINS) $(EXAMPLE_BINS)
 
 dirs:
 	@mkdir -p $(OBJ_DIR) $(BIN_DIR) $(LIB_DIR)
-	@mkdir -p $(BIN_DIR)/test
+	@mkdir -p $(BIN_DIR)/test $(BIN_DIR)/test/legacy
 	@mkdir -p $(BIN_DIR)/examples
 	@mkdir -p $(dir $(OBJS))
 	@mkdir -p $(dir $(TOOLS_OBJS))

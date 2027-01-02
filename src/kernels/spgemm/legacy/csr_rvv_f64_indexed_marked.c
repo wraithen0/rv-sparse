@@ -285,7 +285,7 @@ static rvsp_status_t accumulate_f64_row_rvv_or_scalar(
     return RVSP_ERROR_INVALID_ARGUMENT;
   }
 
-  if (b_nnz == 0 || a_val == 0.0) {
+  if (b_nnz == 0) {
     return RVSP_SUCCESS;
   }
 
